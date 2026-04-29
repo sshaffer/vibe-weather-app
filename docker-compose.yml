@@ -1,0 +1,10 @@
+services:
+  weather-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - WEATHER_API_USER_AGENT=${WEATHER_API_USER_AGENT:-WeatherApp/1.0 (contact@example.com)}
+    restart: unless-stopped
